@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: chystyilad-db
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+
+  backend:
+    build: ./ChystyiLad-Server
+    container_name: chystyilad-api
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__ChystyiLadDB: "Server=db;Database=ChystyiLad;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+      ASPNETCORE_URLS: "http://+:8080"
+      ASPNETCORE_ENVIRONMENT: "Development"
+    ports:
+      - "5028:8080"
+
+  frontend:
+    build: ./ChystyiLad-Client
+    container_name: chystyilad-client
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"

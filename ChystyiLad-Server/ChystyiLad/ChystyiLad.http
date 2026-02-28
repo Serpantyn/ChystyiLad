@@ -1,0 +1,6 @@
+@ChystyiLad_HostAddress = http://localhost:5028
+
+GET {{ChystyiLad_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
